@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Atlas University{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="utility-bar">
+    <div class="container utility-inner">
+      <span>Atlas University</span>
+      <span class="utility-note">Fictional institution &middot; academic demonstration</span>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container masthead">
+      <a class="wordmark" href="/">
+        <span class="wordmark-mark" aria-hidden="true">A</span>
+        <span class="wordmark-name">Atlas <em>University</em></span>
+      </a>
+
+      {% set path = request.path %}
+      <nav class="primary-nav" aria-label="Primary">
+        <a href="/" class="{{ 'is-active' if path == '/' }}">Home</a>
+        <a href="/departments" class="{{ 'is-active' if path.startswith('/departments') }}">Departments</a>
+        <a href="/announcements" class="{{ 'is-active' if path.startswith('/announcements') }}">News</a>
+        <a href="/admin" class="nav-admin {{ 'is-active' if path.startswith('/admin') }}">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="footer-name">Atlas University</p>
+        <p class="footer-desc">
+          A fictional institution created to demonstrate a two-tier web
+          application deployed on self-managed infrastructure and a managed
+          cloud platform.
+        </p>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Explore</p>
+        <a href="/departments">Departments</a>
+        <a href="/announcements">Announcements</a>
+        <a href="/admin">Administration</a>
+      </div>
+      <div class="footer-col">
+        <p class="footer-heading">Deployment</p>
+        <p>VirtualBox &middot; Docker</p>
+        <p>Render &middot; PostgreSQL</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Atlas University &mdash; fictional demonstration</p>
+      <p>Cloud Computing project</p>
+    </div>
+  </footer>
+</body>
+</html>

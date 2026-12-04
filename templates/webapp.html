@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Atlas University{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">Academic year 2026&ndash;2027</p>
+      <h1>Practical learning, open research, and a connected campus.</h1>
+      <p class="lede">
+        Atlas University brings together computing, engineering, sciences, and
+        the humanities across collaborative laboratories and open seminars.
+        Explore our departments and follow official campus announcements.
+      </p>
+      <div class="hero-links">
+        <a class="link-arrow" href="/departments">Explore departments <span aria-hidden="true">&rarr;</span></a>
+        <a class="link-arrow" href="/announcements">All announcements <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+
+    <aside class="fact-panel" aria-label="University at a glance">
+      <h2 class="panel-title">At a glance</h2>
+      <dl class="fact-list">
+        <div class="fact-row">
+          <dt>Departments</dt>
+          <dd>{{ dept_count }}</dd>
+        </div>
+        <div class="fact-row">
+          <dt>Active programs</dt>
+          <dd>18</dd>
+        </div>
+        <div class="fact-row">
+          <dt>Research labs</dt>
+          <dd>9</dd>
+        </div>
+        <div class="fact-row">
+          <dt>Campus status</dt>
+          <dd class="fact-status">Open</dd>
+        </div>
+      </dl>
+      <p class="panel-note">Figures shown are sample data prepared for this project.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="kicker">Campus bulletin</p>
+        <h2>Recent announcements</h2>
+      </div>
+      <a class="text-link" href="/announcements">View all</a>
+    </div>
+
+    <div class="news-list">
+      {% for ann in recent_announcements %}
+      <article class="news-item">
+        <div class="news-date">
+          <time datetime="{{ ann.created_at.isoformat() }}">{{ ann.created_at.strftime('%d %b %Y') }}</time>
+        </div>
+        <div class="news-body">
+          <p class="news-category">{{ ann.category }}</p>
+          <h3><a href="/announcements">{{ ann.title }}</a></h3>
+          <p class="news-excerpt">{{ ann.message }}</p>
+        </div>
+      </article>
+      {% else %}
+      <p class="empty">No announcements have been published yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

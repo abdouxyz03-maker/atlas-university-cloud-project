@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}Atlas University &mdash; Administration{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="kicker">Restricted access</p>
+    <h1>Administration</h1>
+    <p class="lede">
+      Publish, revise, and remove campus announcements. Every change is written
+      directly to the PostgreSQL database.
+    </p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="panel">
+      <div class="panel-head">
+        <h2>New announcement</h2>
+        <p>The announcement ID is assigned automatically.</p>
+      </div>
+
+      <form action="/admin/add" method="POST" class="form-grid">
+        <div class="field">
+          <label for="add-title">Title</label>
+          <input id="add-title" type="text" name="title" maxlength="100" required />
+        </div>
+        <div class="field">
+          <label for="add-category">Category</label>
+          <input id="add-category" type="text" name="category" maxlength="30"
+                 placeholder="Academic, Research, Campus&hellip;" required />
+        </div>
+        <div class="field field-full">
+          <label for="add-message">Message</label>
+          <textarea id="add-message" name="message" maxlength="300" rows="3" required></textarea>
+        </div>
+        <div class="field field-full form-actions">
+          <button type="submit" class="btn">Create announcement</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="list-head">
+      <h2>Published announcements</h2>
+      <p>{{ announcements|length }} total</p>
+    </div>
+
+    <div class="record-list">
+      {% for ann in announcements %}
+      <article class="record">
+        <div class="record-head">
+          <span class="record-id">No. {{ "%03d"|format(ann.announcement_id) }}</span>
+          <span class="record-date">{{ ann.created_at.strftime('%d %b %Y') }} &middot; {{ ann.created_at.strftime('%H:%M') }}</span>
+        </div>
+
+        <form action="/admin/edit/{{ ann.announcement_id }}" method="POST" class="form-grid form-grid-compact">
+          <div class="field">
+            <label class="sr-only" for="title-{{ ann.announcement_id }}">Title</label>
+            <input id="title-{{ ann.announcement_id }}" type="text" name="title"
+                   maxlength="100" value="{{ ann.title }}" required />
+          </div>
+          <div class="field">
+            <label class="sr-only" for="category-{{ ann.announcement_id }}">Category</label>
+            <input id="category-{{ ann.announcement_id }}" type="text" name="category"
+                   maxlength="30" value="{{ ann.category }}" required />
+          </div>
+          <div class="field field-full">
+            <label class="sr-only" for="message-{{ ann.announcement_id }}">Message</label>
+            <textarea id="message-{{ ann.announcement_id }}" name="message"
+                      maxlength="300" rows="2" required>{{ ann.message }}</textarea>
+          </div>
+          <div class="field-full form-actions record-actions">
+            <button type="submit" class="btn btn-small">Save changes</button>
+            <button type="submit" class="btn btn-ghost btn-small"
+                    formaction="/admin/delete/{{ ann.announcement_id }}" formnovalidate
+                    onclick="return confirm('Delete this announcement?');">Delete</button>
+          </div>
+        </form>
+      </article>
+      {% else %}
+      <p class="empty">No announcements have been published yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Atlas University &mdash; News &amp; Announcements{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="kicker">Campus bulletin</p>
+    <h1>News &amp; Announcements</h1>
+    <p class="lede">
+      Official notices for students, faculty, and visitors. Announcements are
+      published by the administration and stored in PostgreSQL.
+    </p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <div class="news-list">
+      {% for ann in announcements %}
+      <article class="news-item">
+        <div class="news-date">
+          <time datetime="{{ ann.created_at.isoformat() }}">{{ ann.created_at.strftime('%d %b %Y') }}</time>
+        </div>
+        <div class="news-body">
+          <p class="news-category">{{ ann.category }}</p>
+          <h3>{{ ann.title }}</h3>
+          <p class="news-excerpt">{{ ann.message }}</p>
+        </div>
+      </article>
+      {% else %}
+      <p class="empty">No announcements available right now.</p>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

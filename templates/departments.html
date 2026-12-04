@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Atlas University &mdash; Departments{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="kicker">Academic structure</p>
+    <h1>Departments</h1>
+    <p class="lede">
+      Six departments spanning the sciences, engineering, mathematics, business,
+      and environmental studies. Each entry is held in the university database.
+    </p>
+  </div>
+</section>
+
+<section class="section section-tight">
+  <div class="container">
+    <ol class="index-list">
+      {% for dept in departments %}
+      <li class="index-item">
+        <span class="index-num" aria-hidden="true">{{ "%02d"|format(dept.department_id) }}</span>
+        <div class="index-body">
+          <h2>{{ dept.department_name }}</h2>
+          <p>{{ dept.description }}</p>
+        </div>
+      </li>
+      {% else %}
+      <li class="empty">No departments found in the database yet.</li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+{% endblock %}

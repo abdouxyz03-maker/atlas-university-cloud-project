@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Atlas University &mdash; Service unavailable{% endblock %}
+
+{% block content %}
+<section class="page-head">
+  <div class="container">
+    <p class="kicker">Service unavailable</p>
+    <h1>Something went wrong</h1>
+    <p class="lede">{{ message }}</p>
+    <p class="hero-links">
+      <a class="link-arrow" href="/">Return to home <span aria-hidden="true">&rarr;</span></a>
+    </p>
+  </div>
+</section>
+{% endblock %}
